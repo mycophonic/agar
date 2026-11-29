@@ -27,7 +27,6 @@ const (
 	shortDuration       = "3"
 	ffmpegBinary        = "ffmpeg"
 	ffprobeBinary       = "ffprobe"
-	soxBinary           = "sox"
 	metaflacBinary      = "metaflac"
 	atomicParsleyBinary = "atomicparsley"
 	id3v2Binary         = "id3v2"

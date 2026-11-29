@@ -17,10 +17,7 @@
 package agar
 
 import (
-	"context"
 	"os"
-	"os/exec"
-	"strings"
 
 	"github.com/containerd/nerdctl/mod/tigron/test"
 	"github.com/containerd/nerdctl/mod/tigron/tig"
@@ -54,42 +51,21 @@ func (hs *agarSetup) CustomCommand(_ *test.Case, _ tig.T) test.CustomizableComma
 	return &gen
 }
 
-// AmbientRequirements checks environment prerequisites.
+// AmbientRequirements skips the test when ffmpeg or ffprobe is missing: the
+// audio generators and the stream readers run them. It fails the test when the
+// binary under test is missing. A helper that runs another tool (metaflac,
+// atomicparsley, id3v2, vorbiscomment) looks it up itself: a generator fails
+// its test when the tool is missing, a parser returns the error.
 func (hs *agarSetup) AmbientRequirements(_ *test.Case, helper tig.T) {
-	for _, bin := range []string{ffprobeBinary, ffmpegBinary, metaflacBinary, soxBinary, atomicParsleyBinary} {
+	for _, bin := range []string{ffprobeBinary, ffmpegBinary} {
 		if _, err := LookFor(bin); err != nil {
 			helper.Skip(bin + " not found")
 		}
 	}
 
-	requireSoxNG(helper)
-
 	if _, err := os.Stat(hs.binary); err != nil {
-		helper.Log(hs.binary + " not found: run 'make build' or install in PATH")
+		helper.Log(hs.binary + " not found")
 		helper.FailNow()
-	}
-}
-
-// requireSoxNG verifies that the installed sox binary is sox_ng (which provides DSD support).
-// Standard sox lacks DSF/DFF I/O and the sdm effect needed for DSD test file generation.
-func requireSoxNG(helper tig.T) {
-	helper.Helper()
-
-	soxPath, err := LookFor(soxBinary)
-	if err != nil {
-		return // already handled by the binary check above
-	}
-
-	// #nosec G204 -- soxPath comes from LookFor
-	out, err := exec.CommandContext(
-		context.Background(), soxPath, "--version",
-	).Output()
-	if err != nil {
-		helper.Skip("sox --version failed: " + err.Error())
-	}
-
-	if !strings.Contains(string(out), "SoX_ng") {
-		helper.Skip("sox is not sox_ng (missing DSD support); install with: brew install sox_ng")
 	}
 }
 

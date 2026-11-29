@@ -32,7 +32,6 @@ TBD. Look at source.
 * [just](https://github.com/casey/just) and limen's toolset: `just` runs every
   task on the pinned tools (Go, the linters), described in `AGENTS.md`
 * ffmpeg and ffprobe
-* sox_ng (`brew install sox_ng`, which provides the `sox` binary with DSD support)
 * metaflac
 * other
 
