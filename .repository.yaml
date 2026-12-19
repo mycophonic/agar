@@ -1,0 +1,8 @@
+description: "A Go testing toolkit that generates test audio files, damaged and edge-case streams included, for testing audio command-line tools"
+topics:
+  - audio
+  - ffmpeg
+  - go
+  - golang
+  - test-fixtures
+  - testing
