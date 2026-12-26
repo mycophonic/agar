@@ -3,7 +3,7 @@ module github.com/mycophonic/agar
 go 1.27.0
 
 require (
-	github.com/containerd/nerdctl/mod/tigron v0.0.0-20261215062712-de369cb94dab
+	github.com/containerd/nerdctl/mod/tigron v0.0.0-20261223113713-7eeafa7b35f5
 	github.com/mycophonic/primordium v0.15.1
 )
 
